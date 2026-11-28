@@ -242,3 +242,170 @@ Un lot UI/UX n'est considéré comme terminé que si :
 
 **Statut global :** cadrage initial réalisé ; audit visuel détaillé, maquettes, implémentation et validation restent à faire.  
 **Règle de pilotage :** mettre à jour cette feuille de route à la fin de chaque lot, sans déclarer une tâche terminée avant vérification.
+
+
+## 10. Méthode de rétro-ingénierie fonctionnelle (cadre directeur)
+
+Le chantier est désormais piloté comme une **rétro-ingénierie fonctionnelle de Linktree**, et non comme une simple inspiration graphique.
+
+### 10.1 Modèle d'investigation inspiré de REA
+
+REA formalise une démarche en trois mouvements : **inspecter / décompiler lorsque c'est autorisé, comprendre en retraçant les relations, puis reconstruire indépendamment**. Pour Linktree, nous privilégions l'observation autorisée du site dans un navigateur, les interactions visibles et les éléments publiquement accessibles. Nous ne prétendons pas récupérer son code source original.
+
+Chaque résultat doit être classé explicitement :
+
+- **OBSERVÉ :** comportement directement constaté dans l'interface ou la documentation publique.
+- **INFÉRÉ :** explication plausible du fonctionnement interne, déduite des observations.
+- **INCONNU :** information impossible à confirmer avec les moyens autorisés.
+- **À TESTER :** hypothèse qui nécessite une nouvelle manipulation ou un scénario reproductible.
+
+Aucune hypothèse ne doit être présentée comme un fait. Chaque conclusion importante doit référencer une capture, une séquence d'actions, une URL publique ou une source officielle.
+
+### 10.2 Périmètre d'observation
+
+| Domaine | Questions à résoudre | Résultat attendu |
+|---|---|---|
+| Architecture de l'interface | Quelles zones, pages, onglets et navigations composent l'espace utilisateur ? | Cartographie des écrans |
+| Onboarding | Comment un nouvel utilisateur crée-t-il son premier profil et comprend-il le produit ? | Parcours étape par étape |
+| Gestion des liens | Comment ajouter, modifier, supprimer, activer, désactiver et déplacer un lien ? | Machine à états et règles d'interaction |
+| Types de contenu | Quels types de liens, embeds, formulaires, médias ou blocs sont proposés ? | Catalogue des blocs |
+| Collections | Comment les groupes sont-ils créés, ordonnés, affichés et partagés ? | Modèle fonctionnel observable |
+| Apparence | Comment thème, fond, en-tête, typographie, couleurs et boutons interagissent-ils ? | Matrice des options de design |
+| Aperçu | Quand et comment l'aperçu se met-il à jour ? Quelles différences mobile/desktop ? | Règles de synchronisation |
+| Publication | Comment les changements sont-ils enregistrés et rendus publics ? | Cycle brouillon / sauvegarde / publication à confirmer |
+| Partage | Comment URL publique, QR code et options de partage sont-ils présentés ? | Parcours de partage |
+| Analytics | Quelles métriques, filtres et vues existent ? | Inventaire des vues et définitions |
+| Plans et restrictions | Quelles fonctionnalités sont accessibles selon le plan ? Comment les limites sont-elles expliquées ? | Matrice fonctionnalités × plans |
+| Responsive et accessibilité | Comment l'interface réagit-elle aux tailles d'écran, au clavier et au focus ? | Matrice viewport / accessibilité |
+| Feedback | Comment erreurs, confirmations, chargements et états vides sont-ils traités ? | Catalogue des états UI |
+
+### 10.3 Fiche d'analyse obligatoire par fonctionnalité
+
+Pour chaque fonctionnalité étudiée, remplir cette fiche avant de proposer une implémentation :
+
+1. **Nom et objectif utilisateur**
+2. **Point d'entrée** : page, onglet, bouton ou menu
+3. **Préconditions** : compte, rôle, profil, plan ou contenu requis
+4. **Scénario nominal** : étapes précises depuis l'entrée jusqu'au résultat
+5. **Variantes** : cas alternatifs, options et chemins secondaires
+6. **États UI** : initial, chargement, vide, édition, succès, erreur, désactivé
+7. **Interactions** : clic, glisser-déposer, clavier, tactile, modale, navigation
+8. **Données visibles** : champs, libellés, valeurs, ordre et validations
+9. **Règles observées** : limites, contraintes, dépendances, persistance apparente
+10. **Responsive** : comportement mobile, tablette et desktop
+11. **Accessibilité** : focus, clavier, sémantique, contraste et annonces
+12. **Preuves** : captures et sources, avec date d'observation
+13. **Statut de certitude** : observé, inféré, inconnu ou à tester
+14. **Adaptation Ndeletik** : comportement cible et différences nécessaires
+15. **Critères d'acceptation** : résultats vérifiables pour notre implémentation
+
+### 10.4 Captures et traçabilité
+
+- [ ] Créer un dossier de référence documentaire hors des assets de production : `docs/reverse-engineering/linktree/`.
+- [ ] Organiser les captures par domaine et par parcours, pas en vrac.
+- [ ] Nommer les fichiers avec domaine, étape, viewport et date.
+- [ ] Associer chaque capture à une fiche d'analyse et à un identifiant stable (ex. `LT-LINKS-001`).
+- [ ] Documenter les dimensions du viewport et le contexte du test.
+- [ ] Masquer toute donnée personnelle, identifiant, adresse e-mail ou information privée.
+- [ ] Ne pas archiver de contenu privé ou de données d'autres utilisateurs.
+
+### 10.5 Limites et cadre légal/technique
+
+- Étudier uniquement le produit accessible publiquement ou via un compte de test que nous sommes autorisés à utiliser.
+- Ne pas contourner l'authentification, les protections anti-robot, les contrôles d'accès ou les limites de service.
+- Ne pas intercepter des sessions ou collecter des données de tiers.
+- Ne pas extraire ni réutiliser le code propriétaire, les assets, les textes ou les marques de Linktree.
+- Les requêtes réseau peuvent être observées uniquement dans le cadre normal d'une session autorisée et dans la mesure nécessaire à comprendre les échanges fonctionnels visibles ; ne pas chercher à accéder à des endpoints privés ou à des secrets.
+- Ne pas confondre une ressemblance d'interface avec une preuve sur l'architecture interne.
+- REA est un outil d'investigation, pas une garantie de récupération du code original. Ses résultats doivent rester associés à leurs preuves et limites.
+
+## 11. Traduction des découvertes en spécifications Ndeletik
+
+La rétro-ingénierie ne doit pas conduire à une copie écran par écran. Chaque découverte passe par une décision produit :
+
+1. **Comprendre le besoin utilisateur** que la fonction de Linktree cherche à résoudre.
+2. **Vérifier l'équivalent actuel dans Ndeletik** et identifier les composants, données et parcours déjà existants.
+3. **Évaluer la valeur pour Ndeletik** : utilisateurs concernés, simplicité, différenciation, coût et risques.
+4. **Définir une réponse originale** adaptée à Next.js, React, TypeScript, Supabase et au modèle de données existant.
+5. **Vérifier les impacts** sur les profils multiples, les plans, les permissions, l'analytics, le SEO et les performances.
+6. **Rédiger les critères d'acceptation** avant toute modification de code.
+7. **Faire valider le périmètre** avant de créer le lot d'implémentation.
+
+Chaque idée reçoit une priorité :
+
+- **P0 — indispensable :** bloque un parcours principal ou provoque une incompréhension majeure.
+- **P1 — forte valeur :** améliore nettement la création, la personnalisation ou la conversion.
+- **P2 — amélioration :** confort, finesse ou cas secondaire.
+- **P3 — exploration :** idée intéressante mais non prioritaire ou à valider.
+
+### Matrice de décision
+
+| Observation Linktree | Équivalent Ndeletik | Écart | Décision Ndeletik | Priorité |
+|---|---|---|---|---|
+| À documenter | À auditer | À mesurer | Adopter / adapter / écarter | P0–P3 |
+
+## 12. Phases opérationnelles de la rétro-ingénierie
+
+### Phase A — Reconnaissance produit
+- [ ] Décrire le positionnement, les utilisateurs cibles et les principaux cas d'usage Linktree.
+- [ ] Cartographier l'espace public et l'espace authentifié accessible au test.
+- [ ] Identifier les grands domaines fonctionnels et les dépendances entre eux.
+
+### Phase B — Parcours utilisateur
+- [ ] Reconstituer le parcours nouvel utilisateur → premier profil → premier lien → personnalisation → partage.
+- [ ] Reconstituer le parcours de gestion quotidienne d'un profil existant.
+- [ ] Reconstituer les parcours de modification, suppression, désactivation et réorganisation.
+- [ ] Reconstituer le parcours de consultation des statistiques et de compréhension des performances.
+
+### Phase C — Comportements et états
+- [ ] Décrire les actions et réactions de chaque contrôle important.
+- [ ] Vérifier les validations, limites, confirmations, erreurs et états vides.
+- [ ] Comprendre ce qui semble se sauvegarder automatiquement et ce qui demande une action explicite.
+- [ ] Vérifier les changements d'état lors d'une navigation, d'un rafraîchissement et d'un retour arrière.
+
+### Phase D — Système visuel et responsive
+- [ ] Mesurer la structure, la densité, les espacements et les proportions.
+- [ ] Identifier les familles de composants et leurs variantes.
+- [ ] Comparer les mêmes écrans sur plusieurs largeurs.
+- [ ] Documenter les interactions tactiles et les adaptations de navigation.
+- [ ] Relever les principes d'accessibilité visibles et les points à vérifier.
+
+### Phase E — Correspondance Ndeletik
+- [ ] Mapper chaque fonctionnalité Linktree à une fonctionnalité existante ou manquante de Ndeletik.
+- [ ] Identifier les composants Ndeletik réutilisables et ceux à refondre.
+- [ ] Distinguer les changements purement visuels des changements fonctionnels ou de données.
+- [ ] Évaluer les risques de régression et les dépendances techniques.
+
+### Phase F — Spécification et validation
+- [ ] Rédiger les spécifications UX cibles par écran.
+- [ ] Définir les flux et états attendus.
+- [ ] Préparer les wireframes ou maquettes nécessaires.
+- [ ] Faire valider la direction et les priorités avant implémentation.
+- [ ] Découper les spécifications en lots de développement indépendants.
+
+## 13. Sources de départ du benchmark
+
+Les pages officielles suivantes constituent des sources de départ ; elles ne remplacent pas l'observation directe de l'application :
+
+- [Présentation et fonctionnement de Linktree](https://linktr.ee/help/articles/5434130-linktree-plans-and-pricing)
+- [Personnaliser le design](https://linktr.ee/help/articles/8614125-customize-linktree-design)
+- [Choisir un thème](https://linktr.ee/help/articles/5434137-choose-linktree-theme)
+- [Liens classiques et Link Apps](https://linktr.ee/help/articles/8614037-links-and-link-apps)
+- [Organiser les liens](https://linktr.ee/help/articles/8614124-organize-links-keep-visitors-engaged)
+- [Collections et leurs layouts](https://linktr.ee/help/articles/5434163-organize-your-links-with-link-headers)
+- [Comprendre les statistiques](https://linktr.ee/help/articles/5434178-understanding-your-analytics)
+- [Statistiques individuelles des liens](https://linktr.ee/help/articles/5434172-individual-link-insights)
+- [QR code et partage](https://linktr.ee/help/articles/5434152-create-qr-code)
+- [REA — dépôt officiel et méthode d'investigation](https://github.com/morluto/rea)
+
+Les caractéristiques et disponibilités peuvent évoluer selon les pays, les comptes et les plans. Toute fonctionnalité doit être revalidée au moment de son observation.
+
+## 14. Mise à jour du journal de progression
+
+| Date | Décision / constat | État |
+|---|---|---|
+| 2026-11-28 | Le chantier est explicitement défini comme une rétro-ingénierie fonctionnelle et UX de Linktree, suivie d'une reconstruction indépendante dans Ndeletik | Validé |
+| 2026-11-28 | Adoption d'une classification des résultats : observé / inféré / inconnu / à tester | Validé |
+| 2026-11-28 | Ajout d'une fiche d'analyse par fonctionnalité, d'une matrice de correspondance et de phases d'investigation | Validé |
+| À planifier | Reconnaissance détaillée de l'application Linktree dans un navigateur et captures des parcours | À faire |
+| À planifier | Compléter les fiches de rétro-ingénierie et les comparer à Ndeletik | À faire |
