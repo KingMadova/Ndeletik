@@ -1,4 +1,4 @@
-# Ndeletik Design System — v0.1
+# Ndeletik Design System — v0.2
 
 Ndeletik uses the Yekola Business brand identity. The product interface inherits the brand palette, typography and graphic energy while keeping the day-to-day experience clear and restrained.
 
@@ -31,14 +31,16 @@ Ndeletik uses the Yekola Business brand identity. The product interface inherits
 - Motion is brief and purposeful. Respect reduced-motion preferences.
 - Use Lucide for product UI icons. Use official brand marks only for social-platform logos.
 
-## Components in v0.1
+## Components in v0.2
 
-- Button: primary, secondary, outline, ghost, danger; small, medium, large; loading state.
+- Button: primary, secondary, outline, ghost, danger; three sizes; loading state.
 - IconButton: labelled icon-only action.
+- Icon: standard icon sizing, stroke and semantic tones.
 - Badge: neutral, brand, success, warning, danger, info.
 - Card: standard surface with optional interactive hover treatment.
 - FieldFrame, TextFieldInput, TextFieldTextarea: form-field building blocks.
 - Checkbox: native checkbox behavior with branded visual treatment.
+- Switch: controlled accessible on/off setting.
 
 ## Code conventions
 
