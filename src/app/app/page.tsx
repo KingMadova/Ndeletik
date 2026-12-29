@@ -22,6 +22,7 @@ export default function WorkspacePreview() {
   const [url, setUrl] = useState("");
   const [message, setMessage] = useState("");
   const filtered = useMemo(() => items.filter((item) => (item.name + item.url).toLowerCase().includes(search.toLowerCase())), [items, search]);
+  const statItems: Array<[string, string, string, LucideIcon]> = [["Profils actifs", "3", "/ 5", Users], ["Liens créés", String(items.length + 28), "", Link2], ["Clics enregistrés", "8 942", "", Activity], ["Ton engagement", "24,8", "%", Zap]];
 
   function addItem(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -57,7 +58,7 @@ export default function WorkspacePreview() {
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><p className="mb-2 flex items-center gap-2 text-[10px] font-bold tracking-widest text-[#C1440E]"><Sparkles size={14}/> TON ESPACE, TES POSSIBILITÉS</p><h1 className="font-display text-3xl font-extrabold tracking-tight">Bonjour Alvine <span className="text-[#F9A825]">✦</span></h1><p className="mt-2 text-sm text-[#71717A]">Voici ce qui se passe avec ton univers digital.</p></div><Button leadingIcon={<Plus size={17}/>} onClick={()=>setShowForm(true)}>Créer un lien</Button></div>
 
           <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {[["Profils actifs","3","/ 5",Users],["Liens créés",String(items.length+28),"",Link2],["Clics enregistrés","8 942","",Activity],["Ton engagement","24,8","%",Zap]].map(([label,value,suffix,Icon],i)=><Card key={String(label)}><div className="flex items-center justify-between text-xs text-[#71717A]"><span>{label}</span><span className="grid size-9 place-items-center rounded-xl bg-[#FFF0E4] text-[#C1440E]"><Icon size={18}/></span></div><p className="my-3 font-display text-3xl font-extrabold">{value}<small className="ml-1 text-sm font-medium text-[#A49B93]">{suffix}</small></p><div className="flex items-center gap-2 text-[11px] text-[#71717A]"><Badge variant={i===0?"neutral":"success"}>{i===0?"En activité":"+18,2 %"}</Badge>{i===0?"sur ton compte":"ce mois-ci"}</div></Card>)}
+            {statItems.map(([label,value,suffix,Icon],i)=><Card key={String(label)}><div className="flex items-center justify-between text-xs text-[#71717A]"><span>{label}</span><span className="grid size-9 place-items-center rounded-xl bg-[#FFF0E4] text-[#C1440E]"><Icon size={18}/></span></div><p className="my-3 font-display text-3xl font-extrabold">{value}<small className="ml-1 text-sm font-medium text-[#A49B93]">{suffix}</small></p><div className="flex items-center gap-2 text-[11px] text-[#71717A]"><Badge variant={i===0?"neutral":"success"}>{i===0?"En activité":"+18,2 %"}</Badge>{i===0?"sur ton compte":"ce mois-ci"}</div></Card>)}
           </div>
 
           <div className="mb-5 grid gap-4 xl:grid-cols-[1.7fr_1fr]">
