@@ -1,7 +1,7 @@
 import { GripVertical } from "lucide-react";
 import { FaWhatsapp, FaYoutube } from "react-icons/fa6";
 import { SiShopify } from "react-icons/si";
-import { Card, GradText, Mark, SectionTitle, grad } from "./ui";
+import { Card, GradText, Mark, SectionTitle } from "./ui";
 
 /* Carte 1 : vrais logos d'apps dans la liste de liens */
 function LinksCard() {

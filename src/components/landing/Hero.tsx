@@ -135,21 +135,27 @@ function ReserveName() {
   const clean = slug.toLowerCase().replace(/[^a-z0-9_.-]/g, "");
 
   useEffect(() => {
-    if (clean.length < 3) {
-      setState("idle");
-      return;
-    }
-    setState("checking");
+    if (clean.length < 3) return;
+
+    const controller = new AbortController();
     const t = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/slug-check?slug=${encodeURIComponent(clean)}`);
+        const res = await fetch(
+          `/api/slug-check?slug=${encodeURIComponent(clean)}`,
+          { signal: controller.signal },
+        );
         const data = await res.json();
         setState(data.available ? "ok" : data.reason === "invalid" ? "invalid" : "taken");
-      } catch {
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return;
         setState("invalid");
       }
     }, 350);
-    return () => clearTimeout(t);
+
+    return () => {
+      clearTimeout(t);
+      controller.abort();
+    };
   }, [clean]);
 
   return (
@@ -163,7 +169,12 @@ function ReserveName() {
         <span className="shrink-0 text-sm text-muted">@</span>
         <input
           value={slug}
-          onChange={(e) => setSlug(e.target.value.toLowerCase())}
+          onChange={(e) => {
+            const value = e.target.value.toLowerCase();
+            const nextClean = value.replace(/[^a-z0-9_.-]/g, "");
+            setSlug(value);
+            setState(nextClean.length < 3 ? "idle" : "checking");
+          }}
           placeholder="ton-nom"
           aria-label="Réserve ton nom d'utilisateur"
           autoCapitalize="none"

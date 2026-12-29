@@ -2,7 +2,8 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import type { LucideIcon } from "lucide-react";
-import { Activity, ArrowUpRight, Bell, Check, ChevronDown, CircleHelp, Copy, ExternalLink, Folder, LayoutDashboard, Link2, MoreHorizontal, Plus, Search, Settings2, Sparkles, Users, X, Zap } from "lucide-react";
+import Link from "next/link";
+import { Activity, ArrowUpRight, Bell, Check, ChevronDown, CircleHelp, Copy, ExternalLink, Folder, LayoutDashboard, Link2, MoreHorizontal, Plus, Search, Sparkles, Users, X, Zap } from "lucide-react";
 import { Badge, Button, Card, CardDescription, CardHeader, CardTitle } from "@/components/ui";
 
 type Item = { name: string; url: string; clicks: string; active: boolean };
@@ -38,7 +39,7 @@ export default function WorkspacePreview() {
   return (
     <div className="min-h-screen bg-[#FFF9F3] text-[#18181B] md:flex">
       <aside className="hidden w-64 shrink-0 flex-col border-r border-[#ECE4DA] bg-white p-5 md:flex">
-        <a href="/" className="mb-9 flex items-center gap-2 text-2xl font-extrabold tracking-tight text-[#18181B]"> <span className="grid size-8 place-items-center rounded-xl bg-gradient-to-br from-[#F9A825] via-[#FF6A1A] to-[#C1440E] text-white">✦</span> ndeletik<span className="text-[#FF6A1A]">.</span></a>
+        <Link href="/" className="mb-9 flex items-center gap-2 text-2xl font-extrabold tracking-tight text-[#18181B]"> <span className="grid size-8 place-items-center rounded-xl bg-gradient-to-br from-[#F9A825] via-[#FF6A1A] to-[#C1440E] text-white">✦</span> ndeletik<span className="text-[#FF6A1A]">.</span></Link>
         <button className="mb-8 flex items-center gap-3 rounded-xl border border-[#ECE4DA] p-3 text-left"><span className="grid size-9 place-items-center rounded-lg bg-[#FFF0E4] font-bold text-[#A9360B]">Y</span><span className="flex-1"><b className="block text-xs">Yekola Business</b><small className="text-[11px] text-[#71717A]">Espace personnel</small></span><ChevronDown size={15}/></button>
         <p className="mb-3 px-2 text-[10px] font-bold tracking-widest text-[#A49B93]">ESPACE DE TRAVAIL</p>
         <nav className="grid gap-1 text-sm">

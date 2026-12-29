@@ -1,5 +1,5 @@
 import { Check, Minus } from "lucide-react";
-import { BtnDark, GradText, Mark, SectionTitle, grad } from "./ui";
+import { BtnDark, GradText, Mark, grad } from "./ui";
 
 const rows = [
   "Paiement Mobile Money",

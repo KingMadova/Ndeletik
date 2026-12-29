@@ -53,7 +53,7 @@ export function Pricing() {
             </p>
           </div>
           <figure className="mt-8 hidden rounded-2xl bg-white/15 p-4 text-sm md:block">
-            <blockquote>« En une semaine, mes clients m'ont payé directement depuis ma page. »</blockquote>
+            <blockquote>« En une semaine, mes clients m&apos;ont payé directement depuis ma page. »</blockquote>
             <figcaption className="mt-2 text-xs text-white/75">Créatrice de contenu, Pointe-Noire</figcaption>
           </figure>
         </div>
