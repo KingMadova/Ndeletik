@@ -15,12 +15,10 @@ Ndeletik uses the Yekola Business brand identity. The product interface inherits
 | Line | #ECE4DA | Borders and separators |
 
 ## Typography
-
 - Montserrat: headings, key numbers and compact labels.
 - Poppins: body text, controls and supporting copy.
 
 ## Interaction principles
-
 - Primary actions use the warm orange gradient; use one primary action per visual group.
 - Secondary actions use pale orange surfaces.
 - Tertiary actions are quiet text or icon buttons.
@@ -32,7 +30,6 @@ Ndeletik uses the Yekola Business brand identity. The product interface inherits
 - Use Lucide for product UI icons. Use official brand marks only for social-platform logos.
 
 ## Components in v0.2
-
 - Button: primary, secondary, outline, ghost, danger; three sizes; loading state.
 - IconButton: labelled icon-only action.
 - Icon: standard icon sizing, stroke and semantic tones.
@@ -43,7 +40,6 @@ Ndeletik uses the Yekola Business brand identity. The product interface inherits
 - Switch: controlled accessible on/off setting.
 
 ## Code conventions
-
 - Use cn() from the core UI module for class composition.
 - Import shared UI primitives from the shared UI barrel.
 - Prefer semantic HTML elements and native form controls.
