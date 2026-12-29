@@ -1,16 +1,7 @@
-import { NextResponse } from "next/server";
-import { isReserved } from "@/lib/reserved";
-import { createPublicClient } from "@/lib/supabase/public";
-
-export const dynamic = "force-dynamic";
-
-const SLUG = /^[a-z0-9][a-z0-9_.-]{2,29}$/;
-
-/** GET /api/slug-check?slug=xxx → { available, reason? } (respecte la RLS via la RPC publique). */
-export async function GET(req: Request) {
-  const slug = (new URL(req.url).searchParams.get("slug") ?? "").toLowerCase();
-  if (!SLUG.test(slug)) return NextResponse.json({ available: false, reason: "invalid" });
-  if (isReserved(slug)) return NextResponse.json({ available: false, reason: "reserved" });
-  const { data } = await createPublicClient().rpc("get_public_profile", { p_slug: slug });
-  return NextResponse.json({ available: !data, reason: data ? "taken" : undefined });
-}
+import {NextResponse} from "next/server";
+import {createClient} from "@supabase/supabase-js";
+import {getPublicSupabaseEnv} from "@/modules/core/env";
+import {isReserved} from "@/lib/reserved";
+import {slugSchema} from "@/modules/links/validation/slug";
+export const dynamic="force-dynamic";
+export async function GET(request:Request){const raw=new URL(request.url).searchParams.get("slug")??"";const parsed=slugSchema.safeParse(raw);if(!parsed.success)return NextResponse.json({available:false,reason:"invalid"},{status:400});const slug=parsed.data;if(isReserved(slug))return NextResponse.json({available:false,reason:"reserved"});const env=getPublicSupabaseEnv();if(!env)return NextResponse.json({available:false,reason:"service_unavailable"},{status:503});const supabase=createClient(env.url,env.anonKey,{auth:{autoRefreshToken:false,persistSession:false}});const{data,error}=await supabase.rpc("get_public_profile",{p_slug:slug});if(error)return NextResponse.json({available:false,reason:"service_unavailable"},{status:503});return NextResponse.json({available:!data,reason:data?"taken":undefined});}

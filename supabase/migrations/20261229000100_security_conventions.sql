@@ -1,0 +1,6 @@
+-- Ndeletik security conventions. No business tables are created here.
+-- Every future API-exposed table must enable RLS and define explicit policies
+-- per operation, scoped by auth.uid() and workspace membership.
+-- Anonymous access is denied by default. Never expose service_role in a client.
+-- SECURITY DEFINER functions must set an explicit search_path, validate inputs,
+-- and restrict EXECUTE privileges to the minimum required roles.

@@ -1,0 +1,5 @@
+import {createServerClient} from "@supabase/ssr";
+import {NextResponse,type NextRequest} from "next/server";
+import {getPublicSupabaseEnv} from "@/modules/core/env";
+export async function proxy(request:NextRequest){const protectedPath=["/dashboard","/onboarding"].some(path=>request.nextUrl.pathname.startsWith(path));if(!protectedPath)return NextResponse.next();const env=getPublicSupabaseEnv();if(!env)return NextResponse.redirect(new URL("/auth",request.url));let response=NextResponse.next({request});const supabase=createServerClient(env.url,env.anonKey,{cookies:{getAll:()=>request.cookies.getAll(),setAll(items){items.forEach(({name,value})=>request.cookies.set(name,value));response=NextResponse.next({request});items.forEach(({name,value,options})=>response.cookies.set(name,value,options));}}});const{data:{user},error}=await supabase.auth.getUser();if(error||!user)return NextResponse.redirect(new URL("/auth",request.url));return response;}
+export const config={matcher:["/dashboard/:path*","/onboarding"]};
