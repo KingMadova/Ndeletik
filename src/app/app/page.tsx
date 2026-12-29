@@ -1,10 +1,12 @@
 "use client";
 
 import { useMemo, useState, type FormEvent } from "react";
+import type { LucideIcon } from "lucide-react";
 import { Activity, ArrowUpRight, Bell, Check, ChevronDown, CircleHelp, Copy, ExternalLink, Folder, LayoutDashboard, Link2, MoreHorizontal, Plus, Search, Settings2, Sparkles, Users, X, Zap } from "lucide-react";
 import { Badge, Button, Card, CardDescription, CardHeader, CardTitle } from "@/components/ui";
 
 type Item = { name: string; url: string; clicks: string; active: boolean };
+const navItems: Array<[LucideIcon, string]> = [[LayoutDashboard, "Vue d’ensemble"], [Users, "Mes profils"], [Link2, "Mes liens"], [Folder, "Dossiers"], [Activity, "Statistiques"]];
 const initial: Item[] = [
   { name: "Ma boutique en ligne", url: "shop.alvineyoka.com", clicks: "2 481", active: true },
   { name: "Rejoindre ma communauté", url: "wa.me/242060000000", clicks: "1 204", active: true },
@@ -39,7 +41,7 @@ export default function WorkspacePreview() {
         <button className="mb-8 flex items-center gap-3 rounded-xl border border-[#ECE4DA] p-3 text-left"><span className="grid size-9 place-items-center rounded-lg bg-[#FFF0E4] font-bold text-[#A9360B]">Y</span><span className="flex-1"><b className="block text-xs">Yekola Business</b><small className="text-[11px] text-[#71717A]">Espace personnel</small></span><ChevronDown size={15}/></button>
         <p className="mb-3 px-2 text-[10px] font-bold tracking-widest text-[#A49B93]">ESPACE DE TRAVAIL</p>
         <nav className="grid gap-1 text-sm">
-          {[[LayoutDashboard,"Vue d’ensemble"],[Users,"Mes profils"],[Link2,"Mes liens"],[Folder,"Dossiers"],[Activity,"Statistiques"]].map(([Icon,label]) => <button key={String(label)} className={`flex items-center gap-3 rounded-xl px-3 py-3 text-left ${label==="Vue d’ensemble"?"bg-[#FFF0E4] font-semibold text-[#A9360B]":"text-[#71717A] hover:bg-[#F6F0E9]"}`}><Icon size={18}/>{label}</button>)}
+          {navItems.map(([Icon,label]) => <button key={String(label)} className={`flex items-center gap-3 rounded-xl px-3 py-3 text-left ${label==="Vue d’ensemble"?"bg-[#FFF0E4] font-semibold text-[#A9360B]":"text-[#71717A] hover:bg-[#F6F0E9]"}`}><Icon size={18}/>{label}</button>)}
         </nav>
         <div className="mt-auto rounded-2xl border border-[#FFE7CE] bg-gradient-to-br from-[#FFF5DF] to-[#FFF0E8] p-4"><Zap className="mb-3 text-[#C1440E]" size={20}/><b className="text-xs">Passe à la vitesse supérieure</b><p className="my-2 text-xs leading-5 text-[#817970]">Débloque tout le potentiel de Ndeletik.</p><button className="text-xs font-semibold text-[#C1440E]" onClick={() => setMessage("Les offres arrivent bientôt.")}>Découvrir les offres ↗</button></div>
         <div className="mt-4 flex items-center gap-3 border-t border-[#ECE4DA] pt-4"><span className="grid size-9 place-items-center rounded-full bg-[#F3E4DC] text-xs font-bold text-[#9D4B2B]">AY</span><span className="flex-1"><b className="block text-xs">Alvine Yoka</b><small className="text-[10px] text-[#71717A]">Offre gratuite</small></span><MoreHorizontal size={18}/></div>
