@@ -6,8 +6,8 @@ import Link from "next/link";
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, Check, ChevronDown,
   CircleHelp, Copy, ExternalLink, Filter, Folder, LayoutDashboard,
-  Link2, Menu, MoreHorizontal, Plus, Search, Settings, Sparkles,
-  Users, X, Zap, ChartNoAxesCombined, QrCode, Globe2,
+  Link2, Menu, MoreHorizontal, Plus, Search, Sparkles,
+  Users, X, Zap, ChartNoAxesCombined, Globe2,
 } from "lucide-react";
 import { Badge, Button, Card, CardDescription, CardHeader, CardTitle } from "@/components/ui";
 
@@ -158,7 +158,6 @@ export default function WorkspacePreview() {
     }
   }
 
-  const activeNav = navItems[0];
 
   return (
     <div className="min-h-screen bg-[#FAF8F4] text-[#20211F] md:flex">
