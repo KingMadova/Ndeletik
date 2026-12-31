@@ -158,43 +158,8 @@ export default function WorkspacePreview() {
 
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] text-[#20211F] md:flex">
-      <aside className="hidden w-[248px] shrink-0 flex-col border-r border-[#EAE5DD] bg-white px-5 py-6 md:flex">
-        <Link href="/" className="mb-10 flex items-center gap-2.5 px-1 text-[1.45rem] font-extrabold tracking-tight text-[#20211F]">
-          <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#F9A825] via-[#FF6A1A] to-[#C1440E] text-lg text-white shadow-sm">✦</span>
-          ndeletik<span className="ml-[-8px] text-[#F47735]">.</span>
-        </Link>
-
-        <button className="mb-8 flex w-full items-center gap-3 rounded-2xl border border-[#EEE9E2] bg-[#FFFEFC] p-3 text-left transition hover:border-[#E7C5AE]">
-          <span className="grid size-10 place-items-center rounded-xl bg-[#FFF0E4] font-bold text-[#A9360B]">Y</span>
-          <span className="min-w-0 flex-1"><b className="block truncate text-xs">Yekola Business</b><small className="mt-0.5 block text-[11px] text-[#89837A]">Espace personnel</small></span>
-          <ChevronDown size={15} className="text-[#8D877F]" />
-        </button>
-
-        <p className="mb-3 px-3 text-[10px] font-bold tracking-[.16em] text-[#A39C92]">ESPACE DE TRAVAIL</p>
-        <nav className="grid gap-1" aria-label="Navigation principale">
-          {navItems.map(({ label, icon: Icon, href }, index) => (
-            <Link key={label} href={href} aria-current={index === 0 ? "page" : undefined} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] transition ${index === 0 ? "bg-[#FFF1E6] font-semibold text-[#A94416]" : "text-[#77736D] hover:bg-[#F8F5F0] hover:text-[#292A28]"}`}>
-              <Icon size={17} strokeWidth={1.8} />{label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="mt-auto rounded-2xl border border-[#F3E2D1] bg-gradient-to-br from-[#FFF7E8] to-[#FFF1E8] p-4">
-          <span className="mb-3 grid size-9 place-items-center rounded-xl bg-white/80 text-[#B94B19]"><Zap size={18} /></span>
-          <b className="text-xs">Passe à la vitesse supérieure</b>
-          <p className="my-2 text-[11px] leading-5 text-[#82796F]">Débloque tout le potentiel de Ndeletik.</p>
-          <button className="text-xs font-semibold text-[#A94416]" onClick={() => setMessage("Les offres seront bientôt disponibles.")}>Découvrir les offres <ArrowUpRight className="inline" size={13} /></button>
-        </div>
-
-        <div className="mt-5 flex items-center gap-3 border-t border-[#EEE9E2] pt-5">
-          <span className="grid size-9 place-items-center rounded-full bg-[#F3E6DC] text-xs font-bold text-[#9D4B2B]">AY</span>
-          <span className="min-w-0 flex-1"><b className="block text-xs">Alvine Yoka</b><small className="text-[10px] text-[#89837A]">Offre gratuite</small></span>
-          <button aria-label="Options du compte" onClick={() => setMessage("Les paramètres du compte arrivent bientôt.")}><MoreHorizontal size={18} className="text-[#89837A]" /></button>
-        </div>
-      </aside>
-
-      <section className="min-w-0 flex-1 pb-24 md:pb-0">
+    <div className="min-h-screen bg-[#FAF8F4] text-[#20211F]">
+      <section className="min-w-0">
         <header className="sticky top-0 z-20 flex h-[62px] items-center justify-between border-b border-[#EAE5DD] bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:px-9">
           <div className="flex min-w-0 items-center gap-2 text-xs">
             <span className="truncate text-[#969087]">Espace de travail</span>
@@ -296,14 +261,6 @@ export default function WorkspacePreview() {
           </footer>
         </main>
       </section>
-
-      <nav aria-label="Navigation mobile" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-[#EAE5DD]/80 bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur-xl md:hidden">
-        {navItems.map(({ label, icon: Icon, href }, index) => (
-          <Link key={label} href={href} aria-current={index === 0 ? "page" : undefined} className={`flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-xl py-1 text-[10px] font-medium transition active:scale-[0.98] ${index === 0 ? "text-[#A94416]" : "text-[#858078]"}`}>
-            <Icon size={19} strokeWidth={index === 0 ? 2.3 : 1.8} /><span className="max-w-full truncate">{label === "Vue d’ensemble" ? "Accueil" : label === "Statistiques" ? "Stats" : label === "Mes profils" ? "Profils" : "Liens"}</span>
-          </Link>
-        ))}
-      </nav>
 
       {message && (
         <div role="status" className="fixed bottom-20 left-4 right-4 z-50 flex items-center gap-3 rounded-xl bg-[#242522] px-4 py-3 text-xs text-white shadow-xl sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-sm">
