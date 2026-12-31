@@ -51,7 +51,7 @@ function StatCard({
   icon: LucideIcon; trend?: string; trendDown?: boolean;
 }) {
   return (
-    <Card className="min-w-0 p-4 sm:p-5">
+    <Card className="min-w-0 border-[#E8E5DF]/80 p-4 shadow-none sm:p-5">
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs font-medium text-[#77736D] sm:text-sm">{label}</p>
         <IconTile><Icon size={17} /></IconTile>
@@ -207,7 +207,7 @@ export default function WorkspacePreview() {
               <input className="w-full min-w-0 bg-transparent text-xs text-[#292A28] outline-none placeholder:text-[#A39C92]" placeholder="Rechercher un lien..." value={search} onChange={(event) => setSearch(event.target.value)} />
               <kbd className="rounded border border-[#EAE5DD] px-1 text-[9px]">⌘ K</kbd>
             </label>
-            <button className="grid size-9 place-items-center rounded-xl text-[#77736D] transition hover:bg-[#F7F4EF]" aria-label="Notifications" onClick={() => setMessage("Aucune nouvelle notification.")}><Bell size={17} /></button>
+            <button className="grid size-11 place-items-center rounded-xl text-[#77736D] transition hover:bg-[#F7F4EF] active:scale-[0.98]" aria-label="Notifications" onClick={() => setMessage("Aucune nouvelle notification.")}><Bell size={17} /></button>
             <button className="hidden size-9 place-items-center rounded-xl text-[#77736D] transition hover:bg-[#F7F4EF] sm:grid" aria-label="Aide" onClick={() => setMessage("Centre d'aide bientôt disponible.")}><CircleHelp size={17} /></button>
           </div>
         </header>
@@ -231,7 +231,7 @@ export default function WorkspacePreview() {
           </section>
 
           <section className="mb-5 grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,1fr)]">
-            <Card className="min-w-0 p-4 sm:p-5">
+            <Card className="min-w-0 border-[#E8E5DF]/80 p-4 shadow-none sm:p-5">
               <CardHeader className="mb-4">
                 <div className="min-w-0"><CardTitle>Activité de tes liens</CardTitle><CardDescription className="text-xs sm:text-sm">Les clics sur l’ensemble de tes liens</CardDescription></div>
                 <label className="relative shrink-0">
@@ -244,13 +244,13 @@ export default function WorkspacePreview() {
               <ActivityChart />
             </Card>
 
-            <Card className="min-w-0 p-4 sm:p-5">
+            <Card className="min-w-0 border-[#E8E5DF]/80 p-4 shadow-none sm:p-5">
               <CardHeader className="mb-4"><div><CardTitle>D’où viennent tes clics ?</CardTitle><CardDescription className="text-xs sm:text-sm">Répartition par source</CardDescription></div><button aria-label="Plus d'options" onClick={() => setMessage("Détails des sources bientôt disponibles.")} className="rounded-lg p-1 text-[#89837A] hover:bg-[#F7F4EF]"><MoreHorizontal size={18} /></button></CardHeader>
               <SourceBreakdown />
             </Card>
           </section>
 
-          <Card padding="none" className="min-w-0 overflow-hidden">
+          <Card padding="none" className="min-w-0 overflow-hidden border-[#E8E5DF]/80 shadow-none">
             <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
               <div><CardTitle>Liens récemment créés</CardTitle><CardDescription className="text-xs sm:text-sm">Retrouve et gère tes liens en un clin d’œil.</CardDescription></div>
               <div className="flex items-center gap-2">
@@ -276,9 +276,9 @@ export default function WorkspacePreview() {
                   <div className="flex items-center justify-between text-xs sm:block"><span className="text-[#999187] sm:hidden">Évolution</span><span className="inline-flex items-center gap-1 font-semibold text-[#278052]"><ArrowUpRight size={13} />+12,4 %</span></div>
                   <div className="flex items-center justify-between sm:block"><span className="text-xs text-[#999187] sm:hidden">Statut</span><Badge variant={item.active ? "success" : "warning"} dot>{item.active ? "Actif" : "Brouillon"}</Badge></div>
                   <div className="flex items-center justify-end gap-1 sm:justify-end">
-                    <button aria-label={`Copier le lien ${item.name}`} onClick={() => void copyItem(item)} className="grid size-8 place-items-center rounded-lg text-[#77736D] hover:bg-[#F5F1EB] hover:text-[#A94416]"><Copy size={15} /></button>
-                    <button aria-label={`Voir ${item.name}`} onClick={() => setMessage("Destination : " + item.url)} className="grid size-8 place-items-center rounded-lg text-[#77736D] hover:bg-[#F5F1EB] hover:text-[#A94416]"><ExternalLink size={15} /></button>
-                    <button aria-label={`Options de ${item.name}`} onClick={() => setMessage("Options du lien : " + item.name)} className="grid size-8 place-items-center rounded-lg text-[#77736D] hover:bg-[#F5F1EB]"><MoreHorizontal size={16} /></button>
+                    <button aria-label={`Copier le lien ${item.name}`} onClick={() => void copyItem(item)} className="grid size-11 place-items-center rounded-xl text-[#77736D] hover:bg-[#F5F1EB] hover:text-[#A94416]"><Copy size={15} /></button>
+                    <button aria-label={`Voir ${item.name}`} onClick={() => setMessage("Destination : " + item.url)} className="grid size-11 place-items-center rounded-xl text-[#77736D] hover:bg-[#F5F1EB] hover:text-[#A94416]"><ExternalLink size={15} /></button>
+                    <button aria-label={`Options de ${item.name}`} onClick={() => setMessage("Options du lien : " + item.name)} className="grid size-11 place-items-center rounded-xl text-[#77736D] hover:bg-[#F5F1EB]"><MoreHorizontal size={16} /></button>
                   </div>
                 </div>
               ))}
