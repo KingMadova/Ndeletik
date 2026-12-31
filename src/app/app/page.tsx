@@ -5,7 +5,7 @@ import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, Check, ChevronDown,
-  CircleHelp, Copy, ExternalLink, Filter, LayoutDashboard,
+  CircleHelp, Copy, ExternalLink, Filter,
   Link2, MoreHorizontal, Plus, Search, Sparkles,
   Users, X, Zap, BarChart3, Globe2,
 } from "lucide-react";
@@ -18,13 +18,6 @@ type Item = {
   clicks: string;
   active: boolean;
 };
-
-const navItems: Array<{ label: string; icon: LucideIcon; href: string }> = [
-  { label: "Vue d’ensemble", icon: LayoutDashboard, href: "/app" },
-  { label: "Mes profils", icon: Users, href: "/app/profiles" },
-  { label: "Mes liens", icon: Link2, href: "/app/links" },
-  { label: "Statistiques", icon: BarChart3, href: "/app/analytics" },
-];
 
 const initialItems: Item[] = [
   { id: 1, name: "Ma boutique en ligne", url: "shop.alvineyoka.com", clicks: "2 481", active: true },
