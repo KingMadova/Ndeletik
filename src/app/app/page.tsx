@@ -5,8 +5,8 @@ import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, Check, ChevronDown,
-  CircleHelp, Copy, ExternalLink, Filter, Folder, LayoutDashboard,
-  Link2, Menu, MoreHorizontal, Plus, Search, Sparkles,
+  CircleHelp, Copy, ExternalLink, Filter, LayoutDashboard,
+  Link2, MoreHorizontal, Plus, Search, Sparkles,
   Users, X, Zap, BarChart3, Globe2,
 } from "lucide-react";
 import { Badge, Button, Card, CardDescription, CardHeader, CardTitle } from "@/components/ui";
@@ -23,7 +23,6 @@ const navItems: Array<{ label: string; icon: LucideIcon; href: string }> = [
   { label: "Vue d’ensemble", icon: LayoutDashboard, href: "/app" },
   { label: "Mes profils", icon: Users, href: "/app/profiles" },
   { label: "Mes liens", icon: Link2, href: "/app/links" },
-  { label: "Dossiers", icon: Folder, href: "/app/folders" },
   { label: "Statistiques", icon: BarChart3, href: "/app/analytics" },
 ];
 
@@ -131,7 +130,6 @@ export default function WorkspacePreview() {
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [message, setMessage] = useState("");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [period, setPeriod] = useState("7 derniers jours");
 
   const filtered = useMemo(
@@ -211,28 +209,20 @@ export default function WorkspacePreview() {
             </label>
             <button className="grid size-9 place-items-center rounded-xl text-[#77736D] transition hover:bg-[#F7F4EF]" aria-label="Notifications" onClick={() => setMessage("Aucune nouvelle notification.")}><Bell size={17} /></button>
             <button className="hidden size-9 place-items-center rounded-xl text-[#77736D] transition hover:bg-[#F7F4EF] sm:grid" aria-label="Aide" onClick={() => setMessage("Centre d'aide bientôt disponible.")}><CircleHelp size={17} /></button>
-            <button className="grid size-9 place-items-center rounded-xl text-[#77736D] hover:bg-[#F7F4EF] md:hidden" aria-label="Ouvrir le menu" onClick={() => setMobileMenuOpen((open) => !open)}><Menu size={19} /></button>
           </div>
         </header>
 
-        {mobileMenuOpen && (
-          <div className="fixed inset-x-3 top-[70px] z-30 rounded-2xl border border-[#EAE5DD] bg-white p-2 shadow-xl md:hidden">
-            {navItems.map(({ label, icon: Icon, href }, index) => (
-              <Link key={label} href={href} onClick={() => setMobileMenuOpen(false)} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm ${index === 0 ? "bg-[#FFF1E6] font-semibold text-[#A94416]" : "text-[#77736D]"}`}><Icon size={17} />{label}</Link>
-            ))}
-          </div>
-        )}
-
-        <main className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 lg:px-9 lg:py-10">
+        <main className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8 lg:py-9">
           <div className="mb-6 flex flex-col gap-4 sm:mb-7 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
               <p className="mb-2 flex items-center gap-2 text-[10px] font-bold tracking-[.15em] text-[#B94B19]"><Sparkles size={13} />TON ESPACE, TES POSSIBILITÉS</p>
               <h1 className="font-display text-[1.8rem] font-bold leading-tight tracking-tight sm:text-3xl">Bonjour Alvine <span className="text-[#E9A52D]">✦</span></h1>
               <p className="mt-1.5 text-xs leading-5 text-[#827D75] sm:text-sm">Voici ce qui se passe avec ton univers digital.</p>
             </div>
-            <Button className="w-full shrink-0 sm:w-auto" leadingIcon={<Plus size={17} />} onClick={() => setShowForm(true)}>Créer un lien</Button>
+            <Button className="w-full shrink-0 sm:w-auto active:scale-[0.98]" leadingIcon={<Plus size={17} />} onClick={() => setShowForm(true)}>Créer un lien</Button>
           </div>
 
+          <div className="mb-4 flex items-center gap-2 text-[11px] text-[#77736D]"><span className="size-2 rounded-full bg-[#D99A45]" /><span>Données de démonstration · non connectées à un compte réel</span></div>
           <section aria-label="Indicateurs clés" className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             <StatCard label="Profils actifs" value="3" suffix="/ 5" detail="sur ton compte" icon={Users} />
             <StatCard label="Liens créés" value={String(items.length + 28)} detail="ce mois-ci" icon={Link2} />
@@ -307,11 +297,11 @@ export default function WorkspacePreview() {
         </main>
       </section>
 
-      <nav aria-label="Navigation mobile" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-[#EAE5DD] bg-white/95 px-1 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur-md md:hidden">
-        {navItems.map(({ label, icon: Icon }, index) => (
-          <button key={label} onClick={() => index === 0 ? window.scrollTo({ top: 0, behavior: "smooth" }) : setMessage(`${label} sera disponible dans une prochaine mission.`)} className={`flex min-w-0 flex-col items-center gap-1 rounded-lg py-1 text-[9px] font-medium ${index === 0 ? "text-[#B94B19]" : "text-[#969087]"}`}>
-            <Icon size={18} strokeWidth={index === 0 ? 2.3 : 1.8} /><span className="max-w-full truncate">{label === "Vue d’ensemble" ? "Accueil" : label === "Statistiques" ? "Stats" : label}</span>
-          </button>
+      <nav aria-label="Navigation mobile" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-[#EAE5DD]/80 bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur-xl md:hidden">
+        {navItems.map(({ label, icon: Icon, href }, index) => (
+          <Link key={label} href={href} aria-current={index === 0 ? "page" : undefined} className={`flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-xl py-1 text-[10px] font-medium transition active:scale-[0.98] ${index === 0 ? "text-[#A94416]" : "text-[#858078]"}`}>
+            <Icon size={19} strokeWidth={index === 0 ? 2.3 : 1.8} /><span className="max-w-full truncate">{label === "Vue d’ensemble" ? "Accueil" : label === "Statistiques" ? "Stats" : label === "Mes profils" ? "Profils" : "Liens"}</span>
+          </Link>
         ))}
       </nav>
 
@@ -322,15 +312,15 @@ export default function WorkspacePreview() {
       )}
 
       {showForm && (
-        <div className="fixed inset-0 z-40 grid place-items-center bg-[#171815]/45 p-4 backdrop-blur-[2px]" onClick={() => setShowForm(false)}>
-          <form className="grid w-full max-w-md gap-4 rounded-3xl border border-[#EEE9E2] bg-white p-5 shadow-2xl sm:p-7" onSubmit={addItem} onClick={(event) => event.stopPropagation()}>
+        <div className="fixed inset-0 z-40 flex items-end justify-center bg-[#171815]/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-4" onClick={() => setShowForm(false)}>
+          <form role="dialog" aria-modal="true" aria-labelledby="create-link-title" className="grid w-full max-w-md gap-4 rounded-t-3xl border border-[#EEE9E2] bg-white p-5 pb-[max(env(safe-area-inset-bottom),1.25rem)] shadow-2xl sm:rounded-3xl sm:p-7" onSubmit={addItem} onClick={(event) => event.stopPropagation()}>
             <div className="flex items-start justify-between gap-3">
-              <div><p className="text-[10px] font-bold tracking-[.15em] text-[#B94B19]">NOUVEAU LIEN</p><h2 className="mt-2 font-display text-xl font-bold tracking-tight">Crée un lien</h2><p className="mt-1 text-xs leading-5 text-[#827D75]">Ajoute une destination à ton espace Ndeletik.</p></div>
+              <div><p className="text-[10px] font-bold tracking-[.15em] text-[#B94B19]">NOUVEAU LIEN</p><h2 id="create-link-title" className="mt-2 font-display text-xl font-bold tracking-tight">Crée un lien</h2><p className="mt-1 text-xs leading-5 text-[#827D75]">Ajoute une destination à ton espace Ndeletik.</p></div>
               <button type="button" aria-label="Fermer" onClick={() => setShowForm(false)} className="grid size-9 place-items-center rounded-xl text-[#89837A] hover:bg-[#F7F4EF]"><X size={17} /></button>
             </div>
-            <label className="grid gap-2 text-xs font-semibold text-[#494640]">Nom du lien<input required maxLength={60} value={name} onChange={(event) => setName(event.target.value)} placeholder="Ma boutique en ligne" className="h-11 rounded-xl border border-[#EAE5DD] px-3 font-normal outline-none transition focus:border-[#E9A16E] focus:ring-2 focus:ring-[#FCE7D8]" /></label>
+            <label className="grid gap-2 text-xs font-semibold text-[#494640]">Nom du lien<input required maxLength={60} value={name} onChange={(event) => setName(event.target.value)} placeholder="Ma boutique en ligne" className="h-12 rounded-xl border border-[#EAE5DD] px-3 font-normal outline-none transition focus:border-[#E9A16E] focus:ring-2 focus:ring-[#FCE7D8]" /></label>
             <label className="grid gap-2 text-xs font-semibold text-[#494640]">URL de destination<input required type="url" value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://exemple.com" className="h-11 rounded-xl border border-[#EAE5DD] px-3 font-normal outline-none transition focus:border-[#E9A16E] focus:ring-2 focus:ring-[#FCE7D8]" /></label>
-            <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end"><Button type="button" variant="outline" onClick={() => setShowForm(false)}>Annuler</Button><Button type="submit" leadingIcon={<Plus size={16} />}>Ajouter le lien</Button></div>
+            <div className="grid grid-cols-2 gap-2 pt-1"><Button type="button" variant="outline" onClick={() => setShowForm(false)}>Annuler</Button><Button type="submit" leadingIcon={<Plus size={16} />}>Ajouter le lien</Button></div>
           </form>
         </div>
       )}
