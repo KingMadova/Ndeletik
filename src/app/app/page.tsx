@@ -7,7 +7,7 @@ import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, Check, ChevronDown,
   CircleHelp, Copy, ExternalLink, Filter, Folder, LayoutDashboard,
   Link2, Menu, MoreHorizontal, Plus, Search, Sparkles,
-  Users, X, Zap, ChartNoAxesCombined, Globe2,
+  Users, X, Zap, BarChart3, Globe2,
 } from "lucide-react";
 import { Badge, Button, Card, CardDescription, CardHeader, CardTitle } from "@/components/ui";
 
@@ -24,7 +24,7 @@ const navItems: Array<{ label: string; icon: LucideIcon; href: string }> = [
   { label: "Mes profils", icon: Users, href: "/app/profiles" },
   { label: "Mes liens", icon: Link2, href: "/app/links" },
   { label: "Dossiers", icon: Folder, href: "/app/folders" },
-  { label: "Statistiques", icon: ChartNoAxesCombined, href: "/app/analytics" },
+  { label: "Statistiques", icon: BarChart3, href: "/app/analytics" },
 ];
 
 const initialItems: Item[] = [
